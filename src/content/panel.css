@@ -1,0 +1,47 @@
+/* Styles for the in-page panel. Loaded into its shadow root only, so YouTube's
+   styles and ours never mix. */
+@import 'tailwindcss';
+
+/* Extension design tokens: docs/development-plan.md section 5. */
+@theme {
+  --color-navy: #171b25;
+  --color-surface: #202633;
+  --color-accent: #f36b0b;
+  --color-accent-hover: #ff7d24;
+  --color-fg: #ffffff;
+  --color-muted: #cbd5e1;
+  --color-line: #343b49;
+
+  --radius-card: 14px;
+  --radius-input: 10px;
+
+  --font-sans: Roboto, system-ui, -apple-system, 'Segoe UI', 'Pyidaungsu', sans-serif;
+}
+
+/*
+ * YouTube sets the page's root font size to 10px, and Tailwind sizes are in rem.
+ * Fixed pixel values keep the panel the same size on any page.
+ */
+:host {
+  all: initial;
+  display: block;
+  --spacing: 4px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  /* Tailwind registers these with @property, which shadow roots ignore. */
+  --tw-border-style: solid;
+  --tw-outline-style: solid;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-fg);
+}
+
+/* Burmese transcript text: a Myanmar font first and taller lines, so stacked marks are not clipped. */
+.segment-text:lang(my) {
+  font-family: 'Pyidaungsu', 'Myanmar Sangam MN', 'Noto Sans Myanmar', 'Myanmar Text', var(--font-sans);
+  line-height: 2;
+}
